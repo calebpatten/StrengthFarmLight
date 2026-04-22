@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free 5-Week Bench Program | Jaiden Cunningham</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f8f8f8;
+  --text-dark: #1a1a1a;
+  --text-body: #444444;
+  --text-muted: #888888;
+  --accent: #c0392b;
+  --accent-hover: #a93226;
+  --accent-light: rgba(192, 57, 43, 0.08);
+  --cta-green: #27ae60;
+  --cta-green-hover: #219a52;
+  --border-light: #e8e8e8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== LAYOUT ===== */
+.page-wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 60px 24px 40px;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-section {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.hero-section h1 {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 5vw, 46px);
+  line-height: 1.15;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.hero-section h1 strong {
+  font-weight: 700;
+}
+
+.hero-section h1 .thin {
+  font-weight: 400;
+}
+
+.hero-subhead {
+  font-size: 17px;
+  color: var(--text-body);
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ===== MAIN CONTENT — TWO COLUMN ===== */
+.content-row {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  margin-bottom: 56px;
+}
+
+/* LEFT: BULLET POINTS */
+.benefits-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.benefit-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.benefit-list li {
+  font-size: 17px;
+  color: var(--text-body);
+  line-height: 1.55;
+  padding-left: 28px;
+  position: relative;
+}
+
+.benefit-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.benefit-list li strong {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+/* RIGHT: PROGRAM PREVIEW */
+.preview-col {
+  flex: 0 0 380px;
+}
+
+.program-preview {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 28px 24px;
+  position: relative;
+}
+
+.program-preview .preview-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 3px;
+  margin-bottom: 16px;
+}
+
+.program-preview h3 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-dark);
+}
+
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.preview-table th {
+  text-align: left;
+  padding: 6px 8px;
+  background: var(--accent-light);
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+.preview-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-body);
+  font-size: 13px;
+}
+
+.preview-table tr:last-child td {
+  border-bottom: none;
+}
+
+.preview-table .exercise-name {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.preview-fade {
+  position: relative;
+  overflow: hidden;
+  max-height: 230px;
+}
+
+.preview-fade::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(transparent, var(--bg-soft));
+  pointer-events: none;
+}
+
+.preview-unlock {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ===== CREDENTIAL BAR ===== */
+.cred-bar {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 20px 0 12px;
+  margin-bottom: 16px;
+}
+
+.cred-item {
+  text-align: center;
+}
+
+.cred-item .val {
+  font-family: 'Oswald', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.cred-item .cred-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* ===== CTA SECTION ===== */
+.cta-section {
+  text-align: center;
+  padding: 40px 0 24px;
+}
+
+.cta-button {
+  display: inline-block;
+  background: var(--cta-green);
+  color: white;
+  border: none;
+  padding: 18px 52px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.cta-button:hover {
+  background: var(--cta-green-hover);
+  transform: translateY(-1px);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+.cta-subtext {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+/* ===== SOCIAL PROOF (MINIMAL) ===== */
+.proof-strip {
+  text-align: center;
+  padding: 40px 0 20px;
+  border-top: 1px solid var(--border-light);
+  margin-top: 20px;
+}
+
+.proof-strip .proof-heading {
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+}
+
+.proof-cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.proof-card {
+  flex: 1;
+  max-width: 280px;
+  text-align: left;
+  padding: 20px;
+  background: var(--bg-soft);
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+}
+
+.proof-card .result-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.proof-card .result-context {
+  font-size: 14px;
+  color: var(--text-body);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.proof-card .result-author {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 32px 0 16px;
+  border-top: 1px solid var(--border-light);
+  margin-top: 24px;
+}
+
+.footer p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ===== POPUP OVERLAY ===== */
+.popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease;
+}
+
+.popup-overlay.active {
+  display: flex;
+}
+
+.popup-box {
+  background: white;
+  border-radius: 12px;
+  max-width: 440px;
+  width: 100%;
+  padding: 40px 36px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: slideUp 0.3s ease;
+}
+
+.popup-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-muted);
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px;
+}
+
+.popup-close:hover {
+  color: var(--text-dark);
+}
+
+.popup-box h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 4px;
+  color: var(--text-dark);
+}
+
+.popup-box .popup-sub {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.popup-form .field {
+  margin-bottom: 14px;
+}
+
+.popup-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.popup-form input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border-light);
+  border-radius: 6px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 15px;
+  color: var(--text-dark);
+  background: var(--bg-soft);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.popup-form input::placeholder {
+  color: #bbb;
+}
+
+.popup-form input:focus {
+  border-color: var(--accent);
+  background: white;
+}
+
+.popup-form .submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 6px;
+}
+
+.popup-form .submit-btn:hover {
+  background: var(--accent-hover);
+}
+
+.popup-disclaimer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HIGHLIGHT UTILITIES ===== */
+.hl-red   { color: var(--accent); }
+.hl-green { color: var(--cta-green); }
+
+/* ===== STICKY BOTTOM BAR ===== */
+.sticky-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  border-top: 1px solid var(--border-light);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.09);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  z-index: 90;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sticky-bar.show { transform: translateY(0); }
+
+.sticky-bar-text {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.3;
+  min-width: 0;
+}
+.sticky-bar-text strong {
+  display: block;
+  font-size: 14px;
+  color: var(--text-dark);
+  font-weight: 700;
+  margin-bottom: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sticky-bar-btn {
+  flex-shrink: 0;
+  background: var(--cta-green);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 22px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 48px;
+  transition: background 0.2s;
+}
+.sticky-bar-btn:hover { background: var(--cta-green-hover); }
+
+/* Add bottom padding to page so bar never covers footer */
+body.bar-visible { padding-bottom: 72px; }
+
+/* ===== RESPONSIVE ===== */
+
+/* ── 720px: two-col → one-col ── */
+@media (max-width: 720px) {
+  .page-wrapper {
+    padding: 28px 20px 28px;
+    /* flex column enables CSS order reordering */
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Desktop (natural flow):  hero → content-row → cred-bar → cta → proof → footer
+     Mobile (reordered):      hero → cta → content-row → cred-bar → proof → footer
+     Button is now in the upper fold without any scrolling. */
+  .hero-section { order: 1; margin-bottom: 20px; }
+  .cta-section  { order: 2; padding: 0 0 28px; }
+  .content-row  { order: 3; }
+  .cred-bar     { order: 4; }
+  .proof-strip  { order: 5; }
+  .footer       { order: 6; }
+
+  .content-row {
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 36px;
+  }
+
+  .preview-col {
+    flex: none;
+    width: 100%;
+  }
+
+  /* Table: horizontal scroll so 4 columns never squish */
+  .program-preview { padding: 22px 18px; }
+  .preview-fade {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-height: none;         /* let it scroll, not fade */
+  }
+  .preview-fade::after { display: none; } /* hide gradient — scroll handles it */
+  .preview-table { min-width: 320px; font-size: 13px; }
+
+  /* Cred bar: 2×2 grid instead of uneven flex wrap */
+  .cred-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 0;
+    margin-bottom: 0;
+  }
+  .cred-item {
+    padding: 16px 12px;
+    border-right: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .cred-item:nth-child(2),
+  .cred-item:nth-child(4) { border-right: none; }
+  .cred-item:nth-child(3),
+  .cred-item:nth-child(4) { border-bottom: none; }
+  .cred-item .val { font-size: 22px; }
+
+  .cta-section { padding: 28px 0 18px; }
+
+  /* Proof cards: full-width stack */
+  .proof-cards {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .proof-card { max-width: 100%; }
+
+  /* Popup: tighter padding, scrollable if content is tall */
+  .popup-overlay { padding: 16px; align-items: flex-end; }
+  .popup-box {
+    padding: 28px 20px 24px;
+    border-radius: 14px 14px 10px 10px;
+    max-height: calc(100svh - 32px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ── 480px: small phones ── */
+@media (max-width: 480px) {
+  .page-wrapper { padding: 20px 16px 24px; }
+
+  .hero-section h1 { font-size: 22px; line-height: 1.2; }
+  .hero-subhead { font-size: 15px; margin-top: 8px; }
+
+  /* Keep hero tight so button lands on screen */
+  .hero-section { margin-bottom: 16px; }
+  .cta-section  { padding: 0 0 24px; }
+
+  .benefit-list { gap: 20px; }
+  .benefit-list li { font-size: 15px; }
+
+  /* CTA button: full-width, big thumb target */
+  .cta-button {
+    display: block;
+    width: 100%;
+    padding: 17px 20px;
+    font-size: 19px;
+    min-height: 54px;
+  }
+
+  /* Popup: full-width sheet on small phones */
+  .popup-overlay { padding: 0; align-items: flex-end; }
+  .popup-box {
+    border-radius: 18px 18px 0 0;
+    padding: 24px 18px 32px;
+    max-width: 100%;
+    max-height: 92svh;
+  }
+
+  /* Larger tap target for close × */
+  .popup-close {
+    top: 10px; right: 10px;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .popup-box h2 { font-size: 22px; }
+
+  /* Prevent iOS auto-zoom on input focus — must be 16px */
+  .popup-form input { font-size: 16px; }
+
+  /* Taller submit button for easy tapping */
+  .popup-form .submit-btn {
+    padding: 17px 16px;
+    font-size: 17px;
+    min-height: 54px;
+  }
+
+  /* Proof strip spacing */
+  .proof-strip { padding: 28px 0 16px; }
+  .proof-heading { font-size: 17px; margin-bottom: 18px; }
+  .proof-card { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <h1>
+      <strong>POWERLIFTERS:</strong> <span class="thin">Download the exact 5-week bench program from a <span class="hl-red">USPA Junior National Champion</span></span>
+    </h1>
+    <p class="hero-subhead">The same protocol Jaiden Cunningham used to build a <span class="hl-red">585lb raw bench</span>. Every set, rep, and RPE target mapped out. <span class="hl-green">Yours free.</span></p>
+  </section>
+
+  <!-- TWO COLUMN: BULLETS + PROGRAM PREVIEW -->
+  <div class="content-row">
+    <div class="benefits-col">
+      <ul class="benefit-list">
+        <li><strong>Complete 5-week peaking program</strong> with <span class="hl-red">every set, rep, and RPE target</span> written out for you — heavy days and volume days, all planned</li>
+        <li><strong>Weak point accessories hand-picked</strong> for the sticking points that kill most lifters — <span class="hl-red">off the chest, mid-range, lockout.</span> All covered.</li>
+        <li><strong>Setup cues and technique guide</strong> — the arch, leg drive, grip width, and bar path details that <span class="hl-red">actually transfer to heavier weight</span> on the platform</li>
+      </ul>
+    </div>
+
+    <div class="preview-col">
+      <div class="program-preview">
+        <div class="preview-badge">Week 1 Preview</div>
+        <h3>5-Week Bench Peaking Protocol</h3>
+        <div class="preview-fade">
+          <table class="preview-table">
+            <thead>
+              <tr>
+                <th>Exercise</th>
+                <th>Sets</th>
+                <th>Reps</th>
+                <th>RPE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="exercise-name">Competition Bench</td>
+                <td>4</td>
+                <td>5</td>
+                <td>7</td>
+              </tr>
+              <tr>
+                <td class="exercise-name">Close-Grip Bench</td>
+                <td>3</td>
+                <td>8</td>
+                <td>7</td>
+              </tr>
+              <tr>
+                <td class="exercise-name">Incline DB Press</td>
+                <td>3</td>
+                <td>10-12</td>
+                <td>7-8</td>
+              </tr>
+              <tr>
+                <td class="exercise-name">Cable Fly</td>
+                <td>3</td>
+                <td>12-15</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td class="exercise-name">Tricep Pushdown</td>
+                <td>3</td>
+                <td>12-15</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td class="exercise-name">Paused Bench</td>
+                <td>4</td>
+                <td>6</td>
+                <td>6-7</td>
+              </tr>
+              <tr>
+                <td class="exercise-name">Spoto Press</td>
+                <td>3</td>
+                <td>6-8</td>
+                <td>7</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="preview-unlock">Get the full 5-week program <span class="hl-green">free</span> below</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREDENTIAL BAR -->
+  <div class="cred-bar">
+    <div class="cred-item">
+      <div class="val">585 lb</div>
+      <div class="cred-label">Raw Bench Press</div>
+    </div>
+    <div class="cred-item">
+      <div class="val">1,951 lb</div>
+      <div class="cred-label">Competition Total</div>
+    </div>
+    <div class="cred-item">
+      <div class="val">#1</div>
+      <div class="cred-label">USPA Jr. Nationals</div>
+    </div>
+    <div class="cred-item">
+      <div class="val">World Records</div>
+      <div class="cred-label">USPA Junior Division</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <button class="cta-button" onclick="openPopup()">Get the free program &nbsp;→</button>
+    <p class="cta-subtext"><span class="hl-green">100% free.</span> No credit card. Instant download.</p>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="proof-strip">
+    <div class="proof-heading">Lifters who ran this program:</div>
+    <div class="proof-cards">
+      <div class="proof-card">
+        <div class="result-num">+25 lbs</div>
+        <div class="result-context">Bench PR in 4 weeks. Fixed a weak lockout with the accessory selection alone.</div>
+        <div class="result-author">— @lifter_mike</div>
+      </div>
+      <div class="proof-card">
+        <div class="result-num">275 → 305</div>
+        <div class="result-context">Stuck for months. The setup cues broke the plateau. Hit 305 on the last day of the program.</div>
+        <div class="result-author">— @bench_daily</div>
+      </div>
+      <div class="proof-card">
+        <div class="result-num">+30 lbs</div>
+        <div class="result-context">Finally a program from someone who competes. Everything is dialed in — no filler movements.</div>
+        <div class="result-author">— @strength_journey</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2026 Jaiden Cunningham &middot; Strength Farm &middot; All Rights Reserved</p>
+  </footer>
+
+</div>
+
+<!-- ===== STICKY BOTTOM BAR ===== -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar-text">
+    <strong>Free 5-Week Bench Program</strong>
+    100% free · Instant download
+  </div>
+  <button class="sticky-bar-btn" onclick="openPopup()">Get It Free →</button>
+</div>
+
+<!-- ===== POPUP MODAL ===== -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">&times;</button>
+    <h2>Almost there.</h2>
+    <p class="popup-sub">Enter your info for the free program, or just tap below to continue to the next page.</p>
+
+    <form class="popup-form" action="#" method="POST" onsubmit="handleSubmit(event)">
+      <div class="field">
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" name="first_name" placeholder="Your first name" autocomplete="given-name">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email">
+      </div>
+      <div class="field">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" autocomplete="tel" inputmode="tel">
+      </div>
+      <button type="submit" class="submit-btn">Continue To The Funnel →</button>
+    </form>
+
+    <p class="popup-disclaimer">Your info is safe. No spam ever. Unsubscribe anytime.<br>We text program updates only — no junk.</p>
+  </div>
+</div>
+
+<script>
+function openPopup() {
+  document.getElementById('popupOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  // Focus first field after animation
+  setTimeout(() => document.getElementById('firstName').focus(), 300);
+}
+
+function closePopup() {
+  document.getElementById('popupOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Close on overlay click (not box click)
+document.getElementById('popupOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closePopup();
+});
+
+// Close on Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closePopup();
+});
+
+// Phone number auto-formatting
+document.getElementById('phone').addEventListener('input', function(e) {
+  let val = e.target.value.replace(/\D/g, '');
+  if (val.length > 10) val = val.slice(0, 10);
+  if (val.length >= 7) {
+    e.target.value = '(' + val.slice(0,3) + ') ' + val.slice(3,6) + '-' + val.slice(6);
+  } else if (val.length >= 4) {
+    e.target.value = '(' + val.slice(0,3) + ') ' + val.slice(3);
+  } else if (val.length > 0) {
+    e.target.value = '(' + val;
+  }
+});
+
+// Sticky bar — appears after scrolling past the hero CTA
+const stickyBar = document.getElementById('stickyBar');
+const heroCta   = document.querySelector('.cta-section');
+
+function updateStickyBar() {
+  const ctaBottom = heroCta.getBoundingClientRect().bottom;
+  const shouldShow = ctaBottom < 0; // CTA has scrolled off screen
+  stickyBar.classList.toggle('show', shouldShow);
+  document.body.classList.toggle('bar-visible', shouldShow);
+}
+
+window.addEventListener('scroll', updateStickyBar, { passive: true });
+updateStickyBar(); // run once on load
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const data = {
+    name: document.getElementById('firstName').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value
+  };
+  console.log('Lead popup continued:', data);
+  window.location.href = './midsell/';
+}
+</script>
+
+</body>
+</html>

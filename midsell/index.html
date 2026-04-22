@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strength Farm Program Bundle | Jaiden Cunningham</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+:root {
+  --bg:           #ffffff;
+  --bg-soft:      #f7f7f7;
+  --bg-selected:  #fef9f8;
+  --text-dark:    #1a1a1a;
+  --text-body:    #444444;
+  --text-muted:   #999999;
+  --accent:       #c0392b;
+  --accent-hover: #a93226;
+  --accent-light: rgba(192,57,43,0.08);
+  --accent-med:   rgba(192,57,43,0.15);
+  --green:        #27ae60;
+  --green-hover:  #219a52;
+  --green-light:  rgba(39,174,96,0.1);
+  --green-glow:   rgba(39,174,96,0.2);
+  --yellow:       #d4a017;
+  --yellow-bg:    rgba(212,160,23,0.1);
+  --border:       #e4e4e4;
+  --border-dark:  #cccccc;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.rd1 { transition-delay: 0.07s; }
+.rd2 { transition-delay: 0.14s; }
+.rd3 { transition-delay: 0.21s; }
+
+/* ── LAYOUT ── */
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+/* ── CONFIRM BAR ── */
+.confirm-bar {
+  background: var(--green);
+  color: #fff;
+  text-align: center;
+  padding: 11px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.confirm-bar svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 44px 0 0;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 5.5vw, 44px);
+  line-height: 1.1;
+  margin-bottom: 14px;
+  letter-spacing: -0.3px;
+}
+.hero h1 .hl { color: var(--accent); }
+
+.hero .sub {
+  font-size: 17px;
+  color: var(--text-body);
+  max-width: 560px;
+  margin: 0 auto 28px;
+  line-height: 1.65;
+}
+
+/* ── COUNTDOWN ── */
+.countdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 0 36px;
+  flex-wrap: wrap;
+}
+.cd-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.cd-timer { display: flex; gap: 5px; align-items: center; }
+.cd-block { text-align: center; }
+.cd-num {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 50px;
+  line-height: 1;
+  display: block;
+}
+.cd-unit { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-top: 3px; }
+.cd-colon { font-family: 'Oswald', sans-serif; font-size: 24px; font-weight: 700; color: var(--text-muted); }
+
+/* ── CREDENTIALS STRIP ── */
+.cred-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  margin-bottom: 48px;
+}
+.cs-item {
+  padding: 18px 12px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.cs-item:last-child { border-right: none; }
+.cs-val {
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.cs-lbl {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+}
+
+/* ── SECTION HEADS ── */
+.section-head { text-align: center; margin-bottom: 24px; }
+.section-head .label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.section-head h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(20px, 3.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.section-head p {
+  font-size: 15px;
+  color: var(--text-body);
+  max-width: 520px;
+  margin: 8px auto 0;
+  line-height: 1.6;
+}
+
+/* ── PROGRAM CARDS ── */
+.program-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.program-card {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 18px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  position: relative;
+  user-select: none;
+}
+.program-card:hover { border-color: var(--border-dark); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.program-card.selected { border-color: var(--accent); background: var(--bg-selected); box-shadow: 0 3px 18px var(--accent-med); }
+
+.card-check {
+  position: absolute; top: 12px; right: 12px;
+  width: 22px; height: 22px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.program-card.selected .card-check { background: var(--accent); border-color: var(--accent); }
+.card-check svg { width: 12px; height: 12px; fill: white; opacity: 0; transition: opacity 0.2s; }
+.program-card.selected .card-check svg { opacity: 1; }
+
+.card-duration {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 5px;
+}
+.card-title {
+  font-family: 'Oswald', sans-serif; font-size: 17px; font-weight: 700;
+  line-height: 1.2; margin-bottom: 6px; padding-right: 28px;
+}
+.card-desc { font-size: 13px; color: var(--text-body); line-height: 1.5; margin-bottom: 10px; }
+.card-price {
+  font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; color: var(--text-dark);
+}
+.card-price .orig { font-size: 14px; color: var(--text-muted); text-decoration: line-through; font-weight: 400; margin-right: 6px; }
+.card-price .pct-off {
+  font-size: 11px; font-weight: 700;
+  background: var(--accent-light); color: var(--accent);
+  padding: 2px 7px; border-radius: 4px; margin-left: 4px;
+  vertical-align: middle;
+}
+
+.program-card.full-width { grid-column: 1 / -1; }
+
+/* Individual buy */
+.individual-buy { text-align: center; padding: 8px 0 18px; }
+.individual-summary {
+  font-size: 15px; color: var(--text-body); margin-bottom: 12px; min-height: 24px;
+}
+.individual-summary strong { color: var(--text-dark); }
+.bundle-nudge { color: var(--green); font-weight: 600; }
+
+.buy-individual-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 36px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  opacity: 0.35;
+  pointer-events: none;
+  min-height: 52px;
+}
+.buy-individual-btn.active { opacity: 1; pointer-events: auto; }
+.buy-individual-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.buy-individual-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* OR Divider */
+.or-divider { display: flex; align-items: center; gap: 16px; padding: 24px 0; }
+.or-line { flex: 1; height: 1px; background: var(--border); }
+.or-text {
+  font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 700;
+  color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;
+}
+
+/* ── BUNDLE BOX ── */
+.bundle-box {
+  background: var(--bg-soft);
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 28px var(--green-glow);
+}
+.bundle-header {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 10px 16px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.bundle-header svg { width: 15px; height: 15px; }
+.bundle-body { padding: 30px 28px 26px; }
+.bundle-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(20px, 3.5vw, 26px);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 5px;
+}
+.bundle-sub { text-align: center; font-size: 15px; color: var(--text-body); margin-bottom: 24px; }
+
+.bundle-includes { list-style: none; margin-bottom: 24px; }
+.bundle-includes li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0; font-size: 15px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.bundle-includes li:last-child { border-bottom: none; }
+.bi-icon { flex-shrink: 0; color: var(--green); margin-top: 2px; }
+.bi-icon svg { width: 16px; height: 16px; }
+.bi-name { font-weight: 600; }
+.bi-desc { display: block; font-size: 13px; color: var(--text-body); font-weight: 400; margin-top: 2px; line-height: 1.5; }
+.bi-badge {
+  display: inline-block;
+  background: var(--accent-light); color: var(--accent);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 3px;
+  margin-left: 6px; vertical-align: middle;
+}
+
+/* Pricing */
+.bundle-pricing {
+  text-align: center;
+  padding-top: 22px;
+  border-top: 2px solid rgba(0,0,0,0.06);
+}
+.bundle-compare { font-size: 14px; color: var(--text-muted); margin-bottom: 6px; }
+.bundle-compare .strike { text-decoration: line-through; color: #cc0000; font-weight: 600; }
+
+.price-row {
+  display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 8px;
+}
+.price-was {
+  font-family: 'Oswald', sans-serif; font-size: 28px; font-weight: 700;
+  color: var(--text-muted); text-decoration: line-through;
+}
+.price-now {
+  font-family: 'Oswald', sans-serif; font-size: 62px; font-weight: 700;
+  color: var(--green); line-height: 1;
+}
+.save-badge {
+  display: inline-block;
+  background: var(--yellow-bg); color: var(--yellow);
+  border: 1px solid rgba(212,160,23,0.3);
+  font-size: 13px; font-weight: 700;
+  padding: 4px 14px; border-radius: 100px; margin-bottom: 18px;
+}
+
+.bundle-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 18px 32px;
+  background: var(--green); color: white;
+  border: none; border-radius: 8px;
+  font-family: 'Oswald', sans-serif; font-size: 22px; font-weight: 600;
+  letter-spacing: 0.5px; cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px var(--green-glow);
+  min-height: 60px;
+}
+.bundle-btn:hover { background: var(--green-hover); transform: translateY(-1px); box-shadow: 0 7px 32px var(--green-glow); }
+.bundle-btn svg { width: 20px; height: 20px; }
+
+.secure-row {
+  display: flex; justify-content: center; align-items: center;
+  gap: 20px; flex-wrap: wrap; margin-top: 14px;
+}
+.secure-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 12px; color: var(--text-muted);
+}
+.secure-item svg { width: 13px; height: 13px; }
+
+/* ── PROBLEM SECTION ── */
+.section-block { padding: 52px 0; border-top: 1px solid var(--border); }
+
+.problem-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+.prob-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 22px 20px;
+  transition: box-shadow 0.2s;
+}
+.prob-card:hover { box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+.prob-card svg { width: 20px; height: 20px; color: var(--accent); margin-bottom: 10px; }
+.prob-card h4 {
+  font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 5px;
+}
+.prob-card p { font-size: 13.5px; color: var(--text-body); line-height: 1.6; }
+
+/* ── TESTIMONIALS ── */
+/* Review bar */
+.review-bar {
+  display: flex; align-items: center; gap: 28px;
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px 24px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.rb-big { text-align: center; flex-shrink: 0; }
+.rb-big .big-num {
+  font-family: 'Oswald', sans-serif; font-size: 48px; font-weight: 700;
+  color: var(--text-dark); line-height: 1;
+}
+.rb-big .big-stars { color: #f59e0b; font-size: 15px; letter-spacing: 2px; }
+.rb-big .big-count { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.rb-bars { flex: 1; min-width: 160px; }
+.rb-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.rb-lbl { font-size: 12px; color: var(--text-muted); width: 20px; text-align: right; flex-shrink: 0; }
+.rb-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.rb-fill { height: 100%; background: #f59e0b; border-radius: 3px; }
+.rb-pct { font-size: 11px; color: var(--text-muted); width: 28px; flex-shrink: 0; }
+
+.testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.testi {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px; transition: box-shadow 0.2s;
+}
+.testi:hover { box-shadow: 0 2px 14px rgba(0,0,0,0.06); }
+.testi-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.testi-av {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--border); display: flex; align-items: center; justify-content: center;
+  font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 700;
+  color: var(--text-muted); flex-shrink: 0; overflow: hidden;
+}
+.testi-av img { width: 100%; height: 100%; object-fit: cover; }
+.testi-name { font-size: 14px; font-weight: 700; line-height: 1.2; }
+.testi-verified {
+  font-size: 11px; color: var(--green);
+  display: flex; align-items: center; gap: 3px; margin-top: 1px;
+}
+.testi-verified svg { width: 11px; height: 11px; }
+.testi-stars { color: #f59e0b; font-size: 12px; letter-spacing: 1px; margin-left: auto; }
+.testi-q { font-size: 14px; color: var(--text-body); line-height: 1.7; margin-bottom: 12px; font-style: italic; }
+.outcome-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--green-light); color: var(--green);
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 100px;
+}
+.outcome-tag svg { width: 12px; height: 12px; }
+
+/* ── WHO IT'S FOR ── */
+.who-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.who-col {
+  background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 24px;
+}
+.who-col.yes { border-top: 3px solid var(--green); }
+.who-col.no  { border-top: 3px solid var(--border); opacity: 0.65; }
+.who-col-label {
+  font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px;
+}
+.who-col.yes .who-col-label { color: var(--green); }
+.who-col.no  .who-col-label { color: var(--text-muted); }
+.who-list { list-style: none; }
+.who-list li {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 14px; color: var(--text-body);
+  padding: 7px 0; border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.5;
+}
+.who-list li:last-child { border-bottom: none; }
+.who-list svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+.who-col.yes .who-list svg { color: var(--green); }
+.who-col.no  .who-list svg { color: var(--text-muted); }
+
+/* ── VIDEO SECTION ── */
+.video-section { padding: 52px 0; border-top: 1px solid var(--border); }
+
+.video-list { display: flex; flex-direction: column; gap: 28px; }
+
+.video-item {}
+
+.video-item-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 7px;
+}
+.video-item-title {
+  font-family: 'Oswald', sans-serif; font-size: 19px; font-weight: 700;
+  margin-bottom: 14px; color: var(--text-dark); line-height: 1.2;
+}
+
+/* The embed wrapper — maintains 16:9 */
+.video-embed-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.video-embed-wrap iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: 0;
+}
+
+/* Placeholder shown when no src is set */
+.video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #1a1a1a;
+  color: #fff;
+  cursor: pointer;
+}
+.video-placeholder-icon {
+  width: 64px; height: 64px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s, background 0.2s;
+}
+.video-placeholder:hover .video-placeholder-icon {
+  background: var(--accent-hover);
+  transform: scale(1.08);
+}
+.video-placeholder-icon svg { width: 28px; height: 28px; color: #fff; margin-left: 4px; }
+.video-placeholder-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px; font-weight: 600; letter-spacing: 0.3px;
+}
+.video-placeholder-note {
+  font-size: 11px; color: #888; font-style: italic;
+}
+
+/* ── GUARANTEE ── */
+.guarantee-card {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 12px; padding: 32px 36px;
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.g-icon {
+  flex-shrink: 0; width: 56px; height: 56px;
+  background: var(--green-light); border: 1px solid var(--green);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+.g-icon svg { width: 26px; height: 26px; color: var(--green); }
+.g-content h3 {
+  font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 8px;
+}
+.g-content p { font-size: 15px; color: var(--text-body); line-height: 1.7; }
+
+/* ── FINAL CTA ── */
+.final-cta { padding: 40px 0 20px; text-align: center; }
+.final-cta h2 {
+  font-family: 'Oswald', sans-serif; font-size: clamp(22px, 4vw, 32px);
+  font-weight: 700; line-height: 1.2; margin-bottom: 8px;
+}
+.final-cta h2 .hl { color: var(--green); }
+.final-cta p { font-size: 15px; color: var(--text-body); margin-bottom: 22px; }
+.final-cta .bundle-btn { max-width: 440px; margin: 0 auto; }
+
+/* ── SKIP ── */
+.skip-section { text-align: center; padding: 20px 0 52px; }
+.skip-btn {
+  background: none; border: none; font-size: 13px; color: var(--text-muted);
+  text-decoration: underline; cursor: pointer; font-family: 'Source Sans 3', sans-serif;
+  transition: color 0.2s;
+}
+.skip-btn:hover { color: var(--text-body); }
+
+/* ── FOOTER ── */
+.footer { padding: 24px 0; border-top: 1px solid var(--border); text-align: center; }
+.footer p { font-size: 12.5px; color: var(--text-muted); }
+.footer a { color: var(--text-muted); text-decoration: underline; }
+
+/* ── STICKY BOTTOM BAR ── */
+.sticky-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #fff; border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  z-index: 100;
+  transform: translateY(100%);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sticky-bar.show { transform: translateY(0); }
+.sticky-bar-left strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 1px; }
+.sticky-bar-left span { font-size: 12px; color: var(--text-muted); }
+.sticky-bar-btn {
+  flex-shrink: 0; background: var(--green); color: #fff; border: none;
+  border-radius: 7px; padding: 12px 22px;
+  font-family: 'Oswald', sans-serif; font-size: 17px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; min-height: 48px; transition: background 0.2s;
+}
+.sticky-bar-btn:hover { background: var(--green-hover); }
+
+body.bar-visible { padding-bottom: 72px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .hero { padding: 32px 0 0; }
+  .cred-strip { grid-template-columns: repeat(2, 1fr); }
+  .cs-item:nth-child(2) { border-right: none; }
+  .program-grid { grid-template-columns: 1fr; }
+  .problem-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .who-cols { grid-template-columns: 1fr; }
+  .who-col.no { display: none; }
+  .review-bar { flex-direction: column; }
+  .guarantee-card { flex-direction: column; }
+  .g-icon { margin: 0 auto; }
+  .bundle-body { padding: 22px 18px 18px; }
+  .sticky-bar { flex-direction: column; gap: 10px; padding: 14px 20px; }
+  .sticky-bar-btn { width: 100%; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- CONFIRM BAR -->
+<div class="confirm-bar">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  Your free 5-Week Bench Comeback Protocol is confirmed — check your email now
+</div>
+
+<div class="wrap">
+
+  <!-- ── HERO ── -->
+  <section class="hero reveal">
+    <div class="hero-tag">Strength Farm · Program Library</div>
+    <h1>Get Every Program I Give<br>My <span class="hl">$500/Month Coaching Clients</span></h1>
+    <p class="sub">You just grabbed the bench program. Now get the complete library — 5 full training systems built by a USPA Junior National Champion — each available individually or as a discounted bundle.</p>
+  </section>
+
+  <!-- ── COUNTDOWN ── -->
+  <div class="countdown-row reveal rd1">
+    <span class="cd-label">Pricing expires in:</span>
+    <div class="cd-timer">
+      <div class="cd-block">
+        <span class="cd-num" id="minutes">14</span>
+        <div class="cd-unit">Min</div>
+      </div>
+      <span class="cd-colon">:</span>
+      <div class="cd-block">
+        <span class="cd-num" id="seconds">59</span>
+        <div class="cd-unit">Sec</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CREDENTIALS ── -->
+  <div class="cred-strip reveal rd2">
+    <div class="cs-item">
+      <div class="cs-val">585 lb</div>
+      <div class="cs-lbl">Raw Bench Press</div>
+    </div>
+    <div class="cs-item">
+      <div class="cs-val">1,951 lb</div>
+      <div class="cs-lbl">Raw Total</div>
+    </div>
+    <div class="cs-item">
+      <div class="cs-val">#1</div>
+      <div class="cs-lbl">USPA Jr. Nationals 2024</div>
+    </div>
+    <div class="cs-item">
+      <div class="cs-val">World</div>
+      <div class="cs-lbl">Junior Division Records</div>
+    </div>
+  </div>
+
+  <!-- ── PROGRAM CARDS ── -->
+  <section class="reveal">
+    <div class="section-head">
+      <div class="label">Pick Your Programs</div>
+      <h2>Select Individual Programs — $27 Each</h2>
+      <p>Click any program to select it, or scroll down and grab the full bundle at 30% off the individual price.</p>
+    </div>
+
+    <div class="program-grid">
+
+      <div class="program-card" data-id="bench" onclick="toggleCard(this)">
+        <div class="card-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div class="card-duration">5 Weeks · Peaking</div>
+        <div class="card-title">Bench Peaking Protocol</div>
+        <div class="card-desc">Structured overload designed to peak your bench for a PR. The exact program I ran before breaking the national record.</div>
+        <div class="card-price">$27</div>
+      </div>
+
+      <div class="program-card" data-id="squat" onclick="toggleCard(this)">
+        <div class="card-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div class="card-duration">12 Weeks · Strength</div>
+        <div class="card-title">12-Week Squat Builder</div>
+        <div class="card-desc">Progressive frequency targeting depth, raw strength, and leg development most programs leave on the table.</div>
+        <div class="card-price">$27</div>
+      </div>
+
+      <div class="program-card" data-id="deadlift" onclick="toggleCard(this)">
+        <div class="card-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div class="card-duration">8 Weeks · Pull</div>
+        <div class="card-title">Deadlift Domination</div>
+        <div class="card-desc">Conventional and sumo variations with grip, bracing, positioning, and lockout work built in — no gaps.</div>
+        <div class="card-price">$27</div>
+      </div>
+
+      <div class="program-card" data-id="powerbuilding" onclick="toggleCard(this)">
+        <div class="card-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div class="card-duration">Full Cycle · Hybrid</div>
+        <div class="card-title">Powerbuilding Hybrid</div>
+        <div class="card-desc">Strength and size in one split. Get strong and look like it — no compromises, no fluff.</div>
+        <div class="card-price">$27</div>
+      </div>
+
+      <div class="program-card" data-id="meetprep" onclick="toggleCard(this)">
+        <div class="card-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div class="card-duration">Competition</div>
+        <div class="card-title">Meet Prep & Peaking</div>
+        <div class="card-desc">Full peaking protocol — attempt selection, water/weight management, and timing your peak for meet day.</div>
+        <div class="card-price">$27</div>
+      </div>
+
+      <div class="program-card" data-id="bench-full" onclick="toggleCard(this)">
+        <div class="card-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div class="card-duration">8 Weeks · Extended</div>
+        <div class="card-title">Bench Protocol — Full Version</div>
+        <div class="card-desc">You got the 5-week freebie. This is the full 8-week block with advanced progressions, deload strategy, and competition peaking.</div>
+        <div class="card-price">$27</div>
+      </div>
+
+    </div>
+
+    <div class="individual-buy">
+      <div class="individual-summary" id="indSummary">Select a program above to get started</div>
+      <button class="buy-individual-btn" id="indBtn" onclick="buyIndividual()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Buy Selected — $0
+      </button>
+    </div>
+  </section>
+
+  <!-- OR DIVIDER -->
+  <div class="or-divider reveal">
+    <div class="or-line"></div>
+    <div class="or-text">Or save 30% with the bundle</div>
+    <div class="or-line"></div>
+  </div>
+
+  <!-- ── BUNDLE BOX ── -->
+  <div class="bundle-box reveal" id="bundleBox">
+    <div class="bundle-header">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Best Value — All 6 Programs + Exclusive Bonuses
+    </div>
+    <div class="bundle-body">
+      <div class="bundle-title">The Complete Strength Farm Bundle</div>
+      <div class="bundle-sub">Every program, the Excel tracker, walkthroughs, and AI guide — all together</div>
+
+      <ul class="bundle-includes">
+        <li>
+          <span class="bi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span><span class="bi-name">All 6 Training Programs</span><span class="bi-desc">Bench (5-week + full 8-week), Squat, Deadlift, Powerbuilding, Meet Prep</span></span>
+        </li>
+        <li>
+          <span class="bi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span><span class="bi-name">Excel Tracker for Every Program</span><span class="bi-desc">Log sets, reps, and RPE — track your PRs across all 6 systems in one place</span></span>
+        </li>
+        <li>
+          <span class="bi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span><span class="bi-name">Video Walkthroughs</span><span class="bi-desc">I walk through each program on camera — how to run it, what to expect each week</span></span>
+          <span class="bi-badge">Bundle Only</span>
+        </li>
+        <li>
+          <span class="bi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span><span class="bi-name">AI Training Companion</span><span class="bi-desc">25 prompts to customize your training blocks and deload timing with AI</span></span>
+          <span class="bi-badge">Bundle Only</span>
+        </li>
+        <li>
+          <span class="bi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span><span class="bi-name">Exercise Substitution Guide</span><span class="bi-desc">Swap any movement for your equipment — every program works with what you have</span></span>
+        </li>
+      </ul>
+
+      <div class="bundle-pricing">
+        <div class="bundle-compare">6 programs individually = <span class="strike">$162</span></div>
+        <div class="price-row">
+          <span class="price-was">$162</span>
+          <span class="price-now">$113</span>
+        </div>
+        <div class="save-badge">Save $49 — 30% off individual pricing</div>
+
+        <button class="bundle-btn" onclick="buyBundle()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Get The Complete Bundle — $113
+        </button>
+
+        <div class="secure-row">
+          <span class="secure-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Secure checkout
+          </span>
+          <span class="secure-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Instant access
+          </span>
+          <span class="secure-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            30-day guarantee
+          </span>
+          <span class="secure-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Yours forever
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WHY MOST MEN STALL ── -->
+  <section class="section-block reveal">
+    <div class="section-head">
+      <div class="label">The Real Problem</div>
+      <h2>Why Most Men Stop Making Progress</h2>
+      <p>It's not age or genetics — it's these four things. Every program in this library is built to fix them.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="prob-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <h4>No Real Structure</h4>
+        <p>Jumping between random workouts never produces consistent overload. You need a full periodized system, not a weekly template.</p>
+      </div>
+      <div class="prob-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <h4>Accumulated Fatigue</h4>
+        <p>No deload plan means you're piling fatigue on top of fatigue. You're working hard but never realizing your actual strength ceiling.</p>
+      </div>
+      <div class="prob-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <h4>No Peaking Protocol</h4>
+        <p>Your body needs a proper peak to hit a real max. Without it, you're leaving significant weight on the bar every single attempt.</p>
+      </div>
+      <div class="prob-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <h4>Fear of Injury</h4>
+        <p>Men 30–50 are scared — rightfully. Bad programming and poor technique is the actual cause. These programs are built around staying healthy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="section-block reveal">
+    <div class="section-head">
+      <div class="label">Results</div>
+      <h2>What Lifters Are Saying</h2>
+    </div>
+
+    <div class="review-bar">
+      <div class="rb-big">
+        <div class="big-num">4.9</div>
+        <div class="big-stars">★★★★★</div>
+        <div class="big-count">83 reviews</div>
+      </div>
+      <div class="rb-bars">
+        <div class="rb-row"><span class="rb-lbl">5★</span><div class="rb-track"><div class="rb-fill" style="width:87%"></div></div><span class="rb-pct">87%</span></div>
+        <div class="rb-row"><span class="rb-lbl">4★</span><div class="rb-track"><div class="rb-fill" style="width:9%"></div></div><span class="rb-pct">9%</span></div>
+        <div class="rb-row"><span class="rb-lbl">3★</span><div class="rb-track"><div class="rb-fill" style="width:3%"></div></div><span class="rb-pct">3%</span></div>
+        <div class="rb-row"><span class="rb-lbl">2★</span><div class="rb-track"><div class="rb-fill" style="width:1%"></div></div><span class="rb-pct">1%</span></div>
+      </div>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi reveal rd1">
+        <div class="testi-top">
+          <div class="testi-av">MK</div>
+          <div>
+            <div class="testi-name">Mike K., 42</div>
+            <div class="testi-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Verified</div>
+          </div>
+          <div class="testi-stars">★★★★★</div>
+        </div>
+        <p class="testi-q">"Hit a 30lb bench PR in 8 weeks. Stuck at the same weight for two years before this. The peaking protocol is the real deal."</p>
+        <span class="outcome-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>+30 lb bench PR</span>
+      </div>
+
+      <div class="testi reveal rd2">
+        <div class="testi-top">
+          <div class="testi-av">TW</div>
+          <div>
+            <div class="testi-name">Tom W., 38</div>
+            <div class="testi-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Verified</div>
+          </div>
+          <div class="testi-stars">★★★★★</div>
+        </div>
+        <p class="testi-q">"12 weeks on the squat program. Legs bigger than they've ever been and my lower back pain is completely gone."</p>
+        <span class="outcome-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pain gone, PRs up</span>
+      </div>
+
+      <div class="testi reveal rd1">
+        <div class="testi-top">
+          <div class="testi-av">JM</div>
+          <div>
+            <div class="testi-name">Jason M., 47</div>
+            <div class="testi-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Verified</div>
+          </div>
+          <div class="testi-stars">★★★★★</div>
+        </div>
+        <p class="testi-q">"Deadlift went from 365 to 425 in 8 weeks. Followed it exactly as written. Stop overthinking and just buy it."</p>
+        <span class="outcome-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>+60 lb deadlift</span>
+      </div>
+
+      <div class="testi reveal rd2">
+        <div class="testi-top">
+          <div class="testi-av">DR</div>
+          <div>
+            <div class="testi-name">David R., 35</div>
+            <div class="testi-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Verified</div>
+          </div>
+          <div class="testi-stars">★★★★★</div>
+        </div>
+        <p class="testi-q">"Powerbuilding hybrid is what I didn't know I needed. Strong and look like you lift — finally. Worth 10x the price."</p>
+        <span class="outcome-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Best purchase this year</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHO IT'S FOR ── -->
+  <section class="section-block reveal">
+    <div class="section-head">
+      <div class="label">Right Fit Check</div>
+      <h2>Is This For You?</h2>
+    </div>
+    <div class="who-cols">
+      <div class="who-col yes">
+        <div class="who-col-label">✓ This is for you if...</div>
+        <ul class="who-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>You're 30+ and want to get seriously strong without injury</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>You want programs from a national champion, not an influencer</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>You're done guessing and want actual structure to follow</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>You'll follow the program as written and track your progress</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>You want real PRs on the big three in the next 8–12 weeks</li>
+        </ul>
+      </div>
+      <div class="who-col no">
+        <div class="who-col-label">✕ Skip this if...</div>
+        <ul class="who-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>You want a beginner bodybuilding routine</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>You want daily coaching with personal check-ins</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>You won't follow a structured program consistently</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>You're not willing to do the actual work</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── VIDEOS (replacing FAQ text accordion) ── -->
+  <section class="video-section reveal">
+    <div class="section-head">
+      <div class="label">Watch First</div>
+      <h2>See It Before You Buy</h2>
+      <p>Replace these placeholders with your actual YouTube or Vimeo embed URLs.</p>
+    </div>
+
+    <div class="video-list">
+
+      <div class="video-item reveal rd1">
+        <div class="video-item-label">Program Overview</div>
+        <div class="video-item-title">What's inside each program and how to use them</div>
+        <div class="video-embed-wrap">
+          <!-- REPLACE: swap the placeholder div below with:
+               <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
+          -->
+          <div class="video-placeholder" onclick="this.style.display='none'">
+            <div class="video-placeholder-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div class="video-placeholder-title">Program Overview Video</div>
+            <div class="video-placeholder-note">Paste your YouTube embed URL here</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-item reveal rd2">
+        <div class="video-item-label">Who This Is For</div>
+        <div class="video-item-title">Do you need to compete? What level is this built for?</div>
+        <div class="video-embed-wrap">
+          <div class="video-placeholder" onclick="this.style.display='none'">
+            <div class="video-placeholder-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div class="video-placeholder-title">Who This Is For Video</div>
+            <div class="video-placeholder-note">Paste your YouTube embed URL here</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-item reveal rd1">
+        <div class="video-item-label">Real Results</div>
+        <div class="video-item-title">Client lifters showing what happened after running these programs</div>
+        <div class="video-embed-wrap">
+          <div class="video-placeholder" onclick="this.style.display='none'">
+            <div class="video-placeholder-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div class="video-placeholder-title">Results & Testimonial Video</div>
+            <div class="video-placeholder-note">Paste your YouTube embed URL here</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-item reveal rd2">
+        <div class="video-item-label">About Me</div>
+        <div class="video-item-title">Why my credentials actually matter for your training</div>
+        <div class="video-embed-wrap">
+          <div class="video-placeholder" onclick="this.style.display='none'">
+            <div class="video-placeholder-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div class="video-placeholder-title">About Jaiden Video</div>
+            <div class="video-placeholder-note">Paste your YouTube embed URL here</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── GUARANTEE ── -->
+  <section class="section-block reveal">
+    <div class="guarantee-card">
+      <div class="g-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </div>
+      <div class="g-content">
+        <h3>30-Day Money-Back Guarantee</h3>
+        <p>Run any program for 30 days. If you don't think it was worth way more than what you paid, email me and I'll refund you the same day. No forms, no questions. I'm confident enough in these to put my name on that promise.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINAL CTA ── -->
+  <section class="final-cta reveal">
+    <h2>Ready to <span class="hl">Actually Get Strong?</span></h2>
+    <p>Grab the full bundle and get all 6 programs + bonuses at 30% off individual pricing.</p>
+    <button class="bundle-btn" onclick="buyBundle()" style="max-width:440px;margin:0 auto;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Get The Complete Bundle — $113
+    </button>
+  </section>
+
+  <!-- SKIP -->
+  <section class="skip-section">
+    <button class="skip-btn" onclick="skipOffer()">No thanks — take me to my free program.</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2026 Jaiden Cunningham · Strength Farm · All Rights Reserved ·
+      <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Refunds</a>
+    </p>
+  </footer>
+
+</div><!-- /wrap -->
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar-left">
+    <strong>Complete Strength Farm Bundle</strong>
+    <span>6 programs + bonuses · $113 (30% off)</span>
+  </div>
+  <button class="sticky-bar-btn" onclick="buyBundle()">Get Instant Access →</button>
+</div>
+
+<script>
+// ─── PROGRAM SELECTION ───
+const selected = new Set();
+const PRICE = 27;
+
+function toggleCard(card) {
+  const id = card.dataset.id;
+  if (selected.has(id)) { selected.delete(id); card.classList.remove('selected'); }
+  else                  { selected.add(id);    card.classList.add('selected'); }
+  updateSummary();
+}
+
+function updateSummary() {
+  const n     = selected.size;
+  const total = n * PRICE;
+  const sum   = document.getElementById('indSummary');
+  const btn   = document.getElementById('indBtn');
+  const label = n === 1 ? 'program' : 'programs';
+
+  if (n === 0) {
+    sum.textContent = 'Select a program above to get started';
+    btn.classList.remove('active');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Buy Selected — $0';
+  } else {
+    sum.innerHTML = '<strong>' + n + ' ' + label + '</strong> selected — <strong>$' + total + '</strong>'
+      + (n >= 4 ? ' <span class="bundle-nudge">(the $113 bundle gets all 6 + bonuses for less)</span>' : '');
+    btn.classList.add('active');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Buy ' + n + ' ' + label + ' — $' + total;
+  }
+}
+
+function buyIndividual() {
+  if (!selected.size) return;
+  window.location.href = '../VSL/';
+}
+function buyBundle() {
+  window.location.href = '../VSL/';
+}
+function skipOffer() {
+  window.location.href = '../VSL/';
+}
+
+// ─── COUNTDOWN ───
+(function () {
+  let total = 15 * 60;
+  const mEl = document.getElementById('minutes');
+  const sEl = document.getElementById('seconds');
+  function tick() {
+    if (total <= 0) { mEl.textContent = sEl.textContent = '00'; return; }
+    total--;
+    mEl.textContent = String(Math.floor(total / 60)).padStart(2, '0');
+    sEl.textContent = String(total % 60).padStart(2, '0');
+  }
+  setInterval(tick, 1000);
+})();
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── STICKY BAR ───
+const bar    = document.getElementById('stickyBar');
+const bundle = document.getElementById('bundleBox');
+window.addEventListener('scroll', () => {
+  const past = bundle.getBoundingClientRect().bottom < 0;
+  bar.classList.toggle('show', past);
+  document.body.classList.toggle('bar-visible', past);
+}, { passive: true });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1-on-1 Coaching | Strength Farm — Jaiden Cunningham</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f8f8f8;
+  --bg-dark: #111111;
+  --text-dark: #1a1a1a;
+  --text-body: #444444;
+  --text-muted: #888888;
+  --text-light: #cccccc;
+  --accent: #c0392b;
+  --accent-hover: #a93226;
+  --accent-light: rgba(192, 57, 43, 0.08);
+  --green: #27ae60;
+  --green-hover: #219a52;
+  --green-glow: rgba(39, 174, 96, 0.12);
+  --border: #e4e4e4;
+  --border-dark: #2a2a2a;
+  --card-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===== UTILITY ===== */
+.container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+.container-wide { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.text-center { text-align: center; }
+.accent { color: var(--accent); }
+
+/* ===== HERO / VSL SECTION ===== */
+.hero {
+  padding: 56px 0 40px;
+  text-align: center;
+}
+
+.hero-label {
+  display: inline-block;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+}
+
+.hero h1 {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(30px, 5.5vw, 52px);
+  line-height: 1.1;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.hero h1 .accent {
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--text-body);
+  max-width: 600px;
+  margin: 0 auto 36px;
+  font-style: italic;
+}
+
+/* ===== VIDEO PLAYER ===== */
+.video-wrapper {
+  max-width: 780px;
+  margin: 0 auto 32px;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+}
+
+.video-placeholder {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 */
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  cursor: pointer;
+}
+
+.video-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(192,57,43,0.08) 0%, transparent 70%);
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 24px rgba(192, 57, 43, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.play-button:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 6px 32px rgba(192, 57, 43, 0.5);
+}
+
+.play-button svg {
+  width: 28px;
+  height: 28px;
+  fill: white;
+  margin-left: 4px;
+}
+
+.video-label {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ===== PROGRESS BAR (fake) ===== */
+.video-progress {
+  height: 4px;
+  background: #333;
+  position: relative;
+}
+.video-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 0 2px 2px 0;
+}
+
+/* ===== CTA BUTTON ===== */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 40px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: white;
+  background: var(--green);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 16px var(--green-glow);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.cta-btn:hover {
+  background: var(--green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(39, 174, 96, 0.2);
+}
+
+.cta-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.cta-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+/* ===== CREDENTIAL BAR ===== */
+.cred-bar {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+  margin: 48px 0 0;
+}
+
+.cred-bar-inner {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.cred-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+
+.cred-item .num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.cred-item .dot {
+  width: 4px;
+  height: 4px;
+  background: var(--text-muted);
+  border-radius: 50%;
+}
+
+/* ===== SECTION HEADINGS ===== */
+.section-heading {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.15;
+  text-align: center;
+  margin-bottom: 12px;
+  color: var(--text-dark);
+}
+
+.section-sub {
+  text-align: center;
+  font-size: 16px;
+  color: var(--text-body);
+  max-width: 560px;
+  margin: 0 auto 40px;
+}
+
+/* ===== SOCIAL PROOF / REVIEWS WALL ===== */
+.reviews-section {
+  padding: 64px 0;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .reviews-grid { grid-template-columns: 1fr; }
+}
+
+.review-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.review-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow);
+}
+
+.review-card.screenshot {
+  padding: 0;
+  overflow: hidden;
+  background: #1a1a1a;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-card.screenshot .placeholder-img {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.3);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.review-card.screenshot .placeholder-img svg {
+  width: 32px;
+  height: 32px;
+  opacity: 0.3;
+  fill: white;
+}
+
+.review-card.text-review .review-stars {
+  color: #f1c40f;
+  font-size: 14px;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.review-card.text-review .review-text {
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.55;
+  margin-bottom: 14px;
+  font-style: italic;
+}
+
+.review-card.text-review .review-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-card.text-review .review-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.review-card.text-review .review-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+.review-card.text-review .review-detail {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Result card — specific numbers */
+.review-card.result-card {
+  background: linear-gradient(135deg, var(--accent-light) 0%, var(--bg-soft) 100%);
+  border-color: rgba(192,57,43,0.15);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.result-number {
+  font-family: 'Oswald', sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.result-label {
+  font-size: 14px;
+  color: var(--text-body);
+  font-weight: 600;
+}
+
+.result-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ===== ACTION LINE ===== */
+.action-line {
+  text-align: center;
+  padding: 48px 0;
+}
+
+.action-line h2 {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 4vw, 34px);
+  margin-bottom: 24px;
+}
+
+/* ===== WHAT'S INCLUDED ===== */
+.included-section {
+  padding: 64px 0;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.included-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .included-grid { grid-template-columns: 1fr; }
+}
+
+.included-item {
+  display: flex;
+  gap: 14px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.included-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: var(--accent-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.included-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--accent);
+}
+
+.included-item h4 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text-dark);
+}
+
+.included-item p {
+  font-size: 14px;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+/* ===== THE PROBLEM SECTION ===== */
+.problem-section {
+  padding: 64px 0;
+}
+
+.problem-text {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 17px;
+  color: var(--text-body);
+  line-height: 1.75;
+  text-align: center;
+}
+
+.problem-text strong {
+  color: var(--text-dark);
+}
+
+/* ===== APPLICATION FORM ===== */
+.apply-section {
+  padding: 64px 0;
+  background: var(--bg-dark);
+  color: white;
+}
+
+.apply-section .section-heading {
+  color: white;
+}
+
+.apply-section .section-sub {
+  color: var(--text-light);
+}
+
+.apply-form {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 520px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: 'Source Sans 3', sans-serif;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  color: white;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255,255,255,0.3);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(255,255,255,0.12);
+}
+
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.5)' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.form-group select option {
+  background: #222;
+  color: white;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: white;
+  background: var(--green);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px var(--green-glow);
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 8px;
+}
+
+.submit-btn:hover {
+  background: var(--green-hover);
+  transform: translateY(-1px);
+}
+
+.submit-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.form-note {
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 12px;
+}
+
+/* ===== FAQ ===== */
+.faq-section {
+  padding: 64px 0;
+}
+
+.faq-list {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+details.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+details.faq-item summary {
+  padding: 18px 0;
+  font-family: 'Oswald', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-dark);
+  transition: color 0.2s;
+}
+
+details.faq-item summary:hover { color: var(--accent); }
+
+details.faq-item summary::after {
+  content: '+';
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+
+details.faq-item[open] summary::after {
+  content: '−';
+  color: var(--accent);
+}
+
+details.faq-item summary::-webkit-details-marker { display: none; }
+
+details.faq-item .answer {
+  padding: 0 0 18px;
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.65;
+  max-width: 600px;
+}
+
+/* ===== FINAL CTA ===== */
+.final-cta {
+  padding: 56px 0;
+  text-align: center;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+}
+
+.final-cta h2 {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 4vw, 32px);
+  margin-bottom: 8px;
+}
+
+.final-cta .sub {
+  font-size: 16px;
+  color: var(--text-body);
+  margin-bottom: 28px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 32px 24px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.footer-brand {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.footer-brand span { color: var(--accent); }
+
+footer p {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===== SPOTS BADGE ===== */
+.spots-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(192, 57, 43, 0.08);
+  border: 1px solid rgba(192, 57, 43, 0.2);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.spots-badge .pulse {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ===== REVIEW WALL SECTION TITLE STYLE (like reference) ===== */
+.wall-title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 4vw, 34px);
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--text-dark);
+}
+
+.wall-title .accent { color: var(--accent); }
+
+/* ===== LOAD MORE BUTTON ===== */
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 24px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-body);
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.load-more-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ===== HIDDEN ROWS ===== */
+.reviews-extra {
+  display: none;
+  margin-top: 16px;
+}
+.reviews-extra.visible {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 768px) {
+  .reviews-extra.visible { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .reviews-extra.visible { grid-template-columns: 1fr; }
+}
+
+/* ===== STICKY MOBILE BAR ===== */
+.mobile-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  z-index: 100;
+  transform: translateY(100%);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mobile-bar.show { transform: translateY(0); }
+.mobile-bar-text strong { display: block; font-size: 14px; font-weight: 700; }
+.mobile-bar-text span { font-size: 12px; color: var(--text-muted); }
+.mobile-bar-btn {
+  flex-shrink: 0;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 20px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 48px;
+  transition: background 0.2s;
+  text-decoration: none;
+}
+.mobile-bar-btn:hover { background: var(--green-hover); }
+body.has-bar { padding-bottom: 72px; }
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 720px) {
+  /* Reduce all section padding */
+  .hero { padding: 36px 0 28px; }
+  .reviews-section { padding: 40px 0; }
+  .included-section { padding: 40px 0; }
+  .problem-section { padding: 40px 0; }
+  .apply-section { padding: 40px 0; }
+  .faq-section { padding: 40px 0; }
+  .final-cta { padding: 36px 0; }
+  .action-line { padding: 32px 0; }
+  .cred-bar { margin: 32px 0 0; }
+
+  /* Section subtext spacing */
+  .section-sub { margin-bottom: 28px; }
+  .wall-title { margin-bottom: 24px; }
+
+  /* CTA button: full-width on mobile */
+  .cta-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 24px;
+    min-height: 54px;
+  }
+
+  /* Review wall title */
+  .reviews-section .wall-title { font-size: clamp(20px, 5vw, 28px); }
+
+  /* Included items */
+  .included-item { padding: 16px; gap: 12px; }
+
+  /* Video wrapper - tighter shadow */
+  .video-wrapper {
+    border-radius: 8px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  }
+}
+
+@media (max-width: 480px) {
+  .container, .container-wide { padding: 0 16px; }
+
+  .hero h1 { font-size: 26px; }
+  .hero-sub { font-size: 15px; margin-bottom: 24px; }
+  .hero-label { font-size: 11px; padding: 5px 12px; }
+
+  /* Play button: slightly smaller but still above 44px */
+  .play-button { width: 66px; height: 66px; }
+  .play-button svg { width: 24px; height: 24px; }
+  .video-label { font-size: 11px; bottom: 12px; }
+
+  /* Credentials bar */
+  .cred-bar { padding: 16px 0; }
+  .cred-bar-inner { gap: 8px 16px; }
+  .cred-item { font-size: 12px; }
+  .cred-item .num { font-size: 16px; }
+
+  /* Result cards */
+  .result-number { font-size: 34px; }
+
+  /* CRITICAL: iOS zoom prevention — inputs must be 16px */
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px;
+    padding: 14px;
+  }
+
+  /* Submit button */
+  .submit-btn { padding: 17px 16px; font-size: 17px; min-height: 54px; }
+
+  /* FAQ */
+  details.faq-item summary { font-size: 15px; padding: 16px 0; min-height: 48px; }
+
+  /* Load more button: larger touch target */
+  .load-more-btn { padding: 12px 24px; min-height: 44px; }
+
+  /* Final CTA */
+  .final-cta h2 { font-size: clamp(20px, 5vw, 28px); }
+  .final-cta .cta-btn { width: 100%; }
+
+  /* Footer */
+  footer { padding: 24px 16px; }
+  footer p { font-size: 11px; }
+
+  /* Sticky bar: stack on small phones */
+  .mobile-bar {
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .mobile-bar-btn { width: 100%; text-align: center; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== HERO + VSL ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-label">Strength Farm Coaching</div>
+    <h1>
+      Stop Guessing.<br>
+      Start Getting <span class="accent">Stronger.</span>
+    </h1>
+    <p class="hero-sub">
+      Watch this video to see how Jaiden coaches lifters to consistent PRs — and how he can do the same for you.
+    </p>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="container">
+    <div class="video-wrapper">
+      <div class="video-placeholder" onclick="playVideo()" id="videoContainer">
+        <div class="play-button">
+          <svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg>
+        </div>
+        <div class="video-label">▶ Watch the Full Breakdown</div>
+      </div>
+      <div class="video-progress"><div class="video-progress-fill" id="progressBar"></div></div>
+    </div>
+  </div>
+
+  <!-- CTA BELOW VIDEO -->
+  <div class="container text-center" style="margin-top: 28px;">
+    <a href="#apply" class="cta-btn">
+      Apply For Coaching
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <p class="cta-note">Free strategy call. No commitment required.</p>
+  </div>
+</section>
+
+<!-- ===== CREDENTIAL BAR ===== -->
+<div class="cred-bar">
+  <div class="cred-bar-inner">
+    <div class="cred-item"><span class="num">585</span>lb Bench</div>
+    <div class="cred-item"><span class="dot"></span></div>
+    <div class="cred-item"><span class="num">1,951</span>lb Total</div>
+    <div class="cred-item"><span class="dot"></span></div>
+    <div class="cred-item"><span class="num">#1</span> USPA Jr. Nationals</div>
+    <div class="cred-item"><span class="dot"></span></div>
+    <div class="cred-item"><span class="num">3x</span> World Records</div>
+  </div>
+</div>
+
+
+<!-- ===== SOCIAL PROOF / REVIEW WALL ===== -->
+<section class="reviews-section">
+  <div class="container-wide">
+
+    <h2 class="wall-title">
+      Real Lifters. <span class="accent">Real Results.</span>
+    </h2>
+
+    <!-- ROW 1 -->
+    <div class="reviews-grid">
+      <!-- Screenshot placeholder 1 -->
+      <div class="review-card screenshot">
+        <div class="placeholder-img">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="8.5" cy="10" r="2" fill="currentColor" opacity="0.5"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          DM Screenshot<br><span style="font-size:10px;opacity:0.5;">Replace with real client DM</span>
+        </div>
+      </div>
+
+      <!-- Text review 1 -->
+      <div class="review-card text-review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"My bench went from 275 to 315 in the first 12 weeks. Jaiden's programming just hits different — every session has a purpose."</p>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-name">[CLIENT NAME]</div>
+            <div class="review-detail">Age 34 · 12 weeks coaching</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result stat card -->
+      <div class="review-card result-card">
+        <div class="result-number">+40lbs</div>
+        <div class="result-label">Average Bench Increase</div>
+        <div class="result-sub">First 16 weeks of coaching</div>
+      </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="reviews-grid">
+      <!-- Text review 2 -->
+      <div class="review-card text-review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I was stuck at the same total for 2 years. Within 6 months, I added 80lbs to my total and hit my first 1,200lb total at 38 years old."</p>
+        <div class="review-author">
+          <div class="review-avatar">D</div>
+          <div>
+            <div class="review-name">[CLIENT NAME]</div>
+            <div class="review-detail">Age 38 · 6 months coaching</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screenshot placeholder 2 -->
+      <div class="review-card screenshot">
+        <div class="placeholder-img">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="8.5" cy="10" r="2" fill="currentColor" opacity="0.5"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          Before/After<br><span style="font-size:10px;opacity:0.5;">Replace with client progress</span>
+        </div>
+      </div>
+
+      <!-- Screenshot placeholder 3 -->
+      <div class="review-card screenshot">
+        <div class="placeholder-img">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="8.5" cy="10" r="2" fill="currentColor" opacity="0.5"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          PR Video Screenshot<br><span style="font-size:10px;opacity:0.5;">Replace with client lift</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="reviews-grid">
+      <!-- Result stat card 2 -->
+      <div class="review-card result-card">
+        <div class="result-number">92%</div>
+        <div class="result-label">Hit A PR In First 8 Weeks</div>
+        <div class="result-sub">[PLACEHOLDER — update with real data]</div>
+      </div>
+
+      <!-- Text review 3 -->
+      <div class="review-card text-review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"At 42 I thought big PRs were behind me. Jaiden programmed around my shoulder issues and I just hit a 365 bench — pain-free. Worth every penny."</p>
+        <div class="review-author">
+          <div class="review-avatar">R</div>
+          <div>
+            <div class="review-name">[CLIENT NAME]</div>
+            <div class="review-detail">Age 42 · 5 months coaching</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screenshot placeholder 4 -->
+      <div class="review-card screenshot">
+        <div class="placeholder-img">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="8.5" cy="10" r="2" fill="currentColor" opacity="0.5"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          DM Screenshot<br><span style="font-size:10px;opacity:0.5;">Replace with real client DM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTRA ROWS (LOAD MORE) -->
+    <div class="reviews-extra" id="extraReviews">
+      <!-- Screenshot placeholder 5 -->
+      <div class="review-card screenshot">
+        <div class="placeholder-img">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="8.5" cy="10" r="2" fill="currentColor" opacity="0.5"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          Client Result<br><span style="font-size:10px;opacity:0.5;">Replace with screenshot</span>
+        </div>
+      </div>
+
+      <!-- Text review 4 -->
+      <div class="review-card text-review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best investment I've made in my training. I was spending $200/month on supplements that didn't work. This actually moves the needle."</p>
+        <div class="review-author">
+          <div class="review-avatar">J</div>
+          <div>
+            <div class="review-name">[CLIENT NAME]</div>
+            <div class="review-detail">Age 31 · 4 months coaching</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text review 5 -->
+      <div class="review-card text-review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I prepped for my first meet with Jaiden and went 9/9 with a 1,350 total. He kept me calm, kept me on track, and the game plan was perfect."</p>
+        <div class="review-author">
+          <div class="review-avatar">T</div>
+          <div>
+            <div class="review-name">[CLIENT NAME]</div>
+            <div class="review-detail">Age 29 · Meet prep client</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screenshot placeholder 6 -->
+      <div class="review-card screenshot">
+        <div class="placeholder-img">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="8.5" cy="10" r="2" fill="currentColor" opacity="0.5"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          Analytics/PR<br><span style="font-size:10px;opacity:0.5;">Replace with screenshot</span>
+        </div>
+      </div>
+
+      <!-- Result stat card 3 -->
+      <div class="review-card result-card">
+        <div class="result-number">100%</div>
+        <div class="result-label">Meet Day Success Rate</div>
+        <div class="result-sub">[PLACEHOLDER — update with real data]</div>
+      </div>
+
+      <!-- Text review 6 -->
+      <div class="review-card text-review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Finally have a coach who actually competes and understands what it takes. The weekly form reviews alone are worth the price."</p>
+        <div class="review-author">
+          <div class="review-avatar">K</div>
+          <div>
+            <div class="review-name">[CLIENT NAME]</div>
+            <div class="review-detail">Age 36 · 3 months coaching</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOAD MORE -->
+    <div class="text-center" style="margin-top: 24px;">
+      <button class="load-more-btn" onclick="toggleReviews()" id="loadMoreBtn">
+        Show More Results ↓
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== MID-PAGE CTA ===== -->
+<div class="action-line">
+  <div class="container">
+    <h2>These are lifters just like you who decided to take <span class="accent">ACTION.</span></h2>
+    <a href="#apply" class="cta-btn">
+      Apply For Coaching
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+
+<!-- ===== THE PROBLEM ===== -->
+<section class="problem-section">
+  <div class="container">
+    <h2 class="section-heading">Sound Familiar?</h2>
+    <div class="problem-text">
+      You've been training hard. You've watched the YouTube videos, downloaded the spreadsheets, maybe even tried a few cookie-cutter programs. But your total is stalling, your technique feels inconsistent, and <strong>you're not sure if what you're doing is actually moving you toward your goals.</strong>
+      <br><br>
+      You don't need another program. You need a coach — someone who competes, who's been where you are, and who will build your training around <strong>your body, your goals, and your schedule.</strong> No templates. No guessing.
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== WHAT'S INCLUDED ===== -->
+<section class="included-section">
+  <div class="container">
+    <h2 class="section-heading">What You Get</h2>
+    <p class="section-sub">Everything you need to stop spinning your wheels and start hitting PRs consistently.</p>
+
+    <div class="included-grid">
+      <div class="included-item">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div>
+          <h4>Custom Programming</h4>
+          <p>Fully individualized training programs updated every block, built for your lifts, your weak points, your schedule.</p>
+        </div>
+      </div>
+
+      <div class="included-item">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div>
+          <h4>Weekly Video Reviews</h4>
+          <p>Film your key sets, get detailed form feedback with cues you can apply immediately. No guesswork.</p>
+        </div>
+      </div>
+
+      <div class="included-item">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div>
+          <h4>Direct Access To Jaiden</h4>
+          <p>Message anytime with questions about training, nutrition, or competition. 48-hour response guaranteed.</p>
+        </div>
+      </div>
+
+      <div class="included-item">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div>
+          <h4>Monthly Progress Calls</h4>
+          <p>Strategy adjustments, goal check-ins, and programming pivots to keep you moving forward every month.</p>
+        </div>
+      </div>
+
+      <div class="included-item">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div>
+          <h4>Meet Prep & Peaking</h4>
+          <p>When it's time to compete, Jaiden handles your entire peaking cycle, attempt selection, and day-of game plan.</p>
+        </div>
+      </div>
+
+      <div class="included-item">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div>
+          <h4>Nutrition Guidance</h4>
+          <p>Macro targets and frameworks tailored to your weight class and goals. No fad diets — just what works.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== APPLICATION FORM ===== -->
+<section class="apply-section" id="apply">
+  <div class="container">
+    <div class="text-center">
+      <div class="spots-badge"><span class="pulse"></span> Limited Spots Available</div>
+    </div>
+    <h2 class="section-heading">Apply For Coaching</h2>
+    <p class="section-sub">Fill out the form below. If you're a good fit, Jaiden will reach out within 48 hours to schedule a free strategy call.</p>
+
+    <form class="apply-form" onsubmit="handleApply(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" name="firstName" placeholder="Your first name" autocomplete="given-name" required>
+        </div>
+        <div class="form-group">
+          <label>Instagram Handle</label>
+          <input type="text" name="instagram" placeholder="@yourhandle">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" name="phone" id="applyPhone" placeholder="(555) 555-5555" autocomplete="tel" inputmode="tel">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Training Experience</label>
+          <select name="experience" required>
+            <option value="" disabled selected>How long have you been lifting?</option>
+            <option>Less than 1 year</option>
+            <option>1-3 years</option>
+            <option>3-5 years</option>
+            <option>5-10 years</option>
+            <option>10+ years</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Current Best Total (S/B/D)</label>
+          <input type="text" name="total" placeholder="e.g. 405 / 315 / 495">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>What's your #1 goal right now?</label>
+        <textarea name="goals" placeholder="Hit a PR total, prep for a meet, get stronger without injuries, etc."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>What's been your biggest struggle?</label>
+        <textarea name="struggles" placeholder="What's been holding you back from making the progress you want?"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Monthly Budget</label>
+          <select name="budget" required>
+            <option value="" disabled selected>Select range</option>
+            <option>$100–200/mo</option>
+            <option>$200–350/mo</option>
+            <option>$350–500/mo</option>
+            <option>$500+/mo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>How soon do you want to start?</label>
+          <select name="timeline" required>
+            <option value="" disabled selected>Select one</option>
+            <option>Immediately</option>
+            <option>Within 2 weeks</option>
+            <option>Within a month</option>
+            <option>Just exploring</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Submit Application
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </form>
+
+    <p class="form-note">Applications are reviewed within 48 hours. Free strategy call for qualified applicants.</p>
+  </div>
+</section>
+
+
+<!-- ===== FAQ ===== -->
+<section class="faq-section">
+  <div class="container">
+    <h2 class="section-heading">Common Questions</h2>
+    <p class="section-sub">Everything you need to know before applying.</p>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>How much does coaching cost?</summary>
+        <div class="answer">Standard coaching starts at $200/month. Premium tiers with more touchpoints, nutrition guidance, and monthly Zoom calls are available at $300/month. We'll discuss what makes sense for you on the strategy call.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is there a minimum commitment?</summary>
+        <div class="answer">Yes — 3 months minimum. Real results take consistent work, and this ensures we both have enough time to make meaningful progress. Most clients stay much longer because the results speak for themselves.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How many clients do you take on?</summary>
+        <div class="answer">I cap my roster to maintain quality. When spots are full, new applicants go on a waitlist. Applying now secures your place in line.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do I need to be a competitive powerlifter?</summary>
+        <div class="answer">No. I coach anyone who wants to get seriously strong — whether you're prepping for your first meet, chasing a 3-plate bench, or just want to train smarter and stay injury-free in your 30s and 40s.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What makes you different from other online coaches?</summary>
+        <div class="answer">I'm not a retired lifter or a certified-but-never-competed coach. I'm actively competing at the national level, hold world records, and study sports science. Every program I write is backed by what actually works on the platform, not just in a textbook.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do the form reviews work?</summary>
+        <div class="answer">You film your key working sets and send them through our app. I record a detailed video breakdown of your technique with specific cues and fixes. Most clients say this alone is worth the price of coaching.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I cancel anytime after the 3-month minimum?</summary>
+        <div class="answer">Yes. After the initial 3 months, coaching is month-to-month. No long-term contracts, no hassle. I keep clients by getting them results, not by locking them in.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Ready to stop guessing and start <span class="accent">getting stronger?</span></h2>
+    <p class="sub">Apply now. Free strategy call. Zero pressure.</p>
+    <a href="#apply" class="cta-btn">
+      Apply For Coaching
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-brand">STRENGTH <span>FARM</span></div>
+  <p style="margin-top: 8px;">© 2026 Strength Farm by Jaiden Cunningham. All rights reserved.</p>
+  <p style="margin-top: 8px;">Individual results vary. The testimonials and results shared on this page represent real client outcomes but do not guarantee similar results. Results depend on effort, consistency, training history, and other individual factors.</p>
+</footer>
+
+
+<!-- ===== STICKY MOBILE BAR ===== -->
+<div class="mobile-bar" id="mobileBar">
+  <div class="mobile-bar-text">
+    <strong>Apply For 1-on-1 Coaching</strong>
+    <span>Free strategy call · Limited spots</span>
+  </div>
+  <a href="#apply" class="mobile-bar-btn">Apply Now →</a>
+</div>
+
+<script>
+// ===== VIDEO PLAYER =====
+function playVideo() {
+  const container = document.getElementById('videoContainer');
+  // Replace this src with Jaiden's actual VSL video URL (YouTube, Vimeo, Wistia, etc.)
+  container.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);font-size:14px;letter-spacing:1px;text-transform:uppercase;font-weight:600;flex-direction:column;gap:8px;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"><polygon points="8,5 20,12 8,19"/></svg>VSL Video Goes Here<br><span style="font-size:11px;opacity:0.5;">Embed your YouTube/Vimeo/Wistia video</span></div>';
+  // Example embed:
+  // container.innerHTML = '<iframe style="position:absolute;inset:0;width:100%;height:100%;" src="https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1" frameborder="0" allowfullscreen allow="autoplay"></iframe>';
+}
+
+// ===== PHONE FORMATTING =====
+document.getElementById('applyPhone').addEventListener('input', function(e) {
+  let val = e.target.value.replace(/\D/g, '');
+  if (val.length > 10) val = val.slice(0, 10);
+  if (val.length >= 7) {
+    e.target.value = '(' + val.slice(0,3) + ') ' + val.slice(3,6) + '-' + val.slice(6);
+  } else if (val.length >= 4) {
+    e.target.value = '(' + val.slice(0,3) + ') ' + val.slice(3);
+  } else if (val.length > 0) {
+    e.target.value = '(' + val;
+  }
+});
+
+// ===== FORM SUBMIT =====
+function handleApply(e) {
+  e.preventDefault();
+  const formData = new FormData(e.target);
+  const data = Object.fromEntries(formData);
+  console.log('Application submitted:', data);
+  
+  // Replace with your actual form endpoint (GHL, Systeme.io, webhook, etc.)
+  
+  // Show success
+  e.target.innerHTML = `
+    <div style="text-align:center;padding:40px 0;">
+      <div style="font-size:48px;margin-bottom:16px;">✓</div>
+      <h3 style="font-family:Oswald,sans-serif;font-size:24px;margin-bottom:8px;color:white;">Application Received</h3>
+      <p style="color:rgba(255,255,255,0.6);font-size:15px;max-width:400px;margin:0 auto;">Jaiden will review your application and reach out within 48 hours to schedule your free strategy call.</p>
+    </div>
+  `;
+}
+
+// ===== LOAD MORE REVIEWS =====
+function toggleReviews() {
+  const extra = document.getElementById('extraReviews');
+  const btn = document.getElementById('loadMoreBtn');
+  if (extra.classList.contains('visible')) {
+    extra.classList.remove('visible');
+    btn.textContent = 'Show More Results ↓';
+  } else {
+    extra.classList.add('visible');
+    btn.textContent = 'Show Less ↑';
+  }
+}
+
+// ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+// ===== STICKY MOBILE BAR =====
+const mobileBar = document.getElementById('mobileBar');
+window.addEventListener('scroll', function() {
+  const show = window.scrollY > 500;
+  mobileBar.classList.toggle('show', show);
+  document.body.classList.toggle('has-bar', show);
+}, { passive: true });
+</script>
+
+</body>
+</html>
